@@ -4,7 +4,7 @@ import { type FormEvent, useEffect, useState } from "react";
 
 type Review = { fullName: string; rating: number; comment: string; createdAt: string };
 type ReviewData = { count: number; average: number | null; reviews: Review[] };
-const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? (process.env.NODE_ENV === "development" ? "http://localhost:4000" : "");
 
 export default function ReviewsSection() {
   const [data, setData] = useState<ReviewData>({ count: 0, average: null, reviews: [] });

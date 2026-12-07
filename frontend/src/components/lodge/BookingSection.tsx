@@ -5,7 +5,7 @@ import StayEstimate from "@/components/lodge/StayEstimate";
 import { countNights } from "@/data/lodge";
 
 type AvailableRoom = { id: number; name: string; capacity: number; ratePerNight: number; currency: string; photoData: string | null; available: number | boolean };
-const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? (process.env.NODE_ENV === "development" ? "http://localhost:4000" : "");
 
 export default function BookingSection() {
   const [checkIn, setCheckIn] = useState("");

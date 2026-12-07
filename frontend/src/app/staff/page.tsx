@@ -16,7 +16,7 @@ type GuestHistory = { id: number; fullName: string; email: string; phone: string
 type Dashboard = { today: string; startOfWeek: string; revenue: { currency: string; today: number; thisWeek: number }[]; bookingActivity: { today: number; thisWeek: number }; rooms: Room[]; bookings: Booking[]; guestHistory: GuestHistory[] };
 type Tab = "overview" | "bookings" | "rooms" | "history" | "staff";
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? (process.env.NODE_ENV === "development" ? "http://localhost:4000" : "");
 
 export default function StaffPortalPage() {
   const [staff, setStaff] = useState<Staff | null>(null);
