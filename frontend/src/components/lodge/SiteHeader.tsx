@@ -9,7 +9,6 @@ export default function SiteHeader() {
         <a href="#location">Location</a><a href="#reviews">Reviews</a><a href="#concierge">Contacts</a>
       </nav>
       <a className="header-book-cta" href="#booking">Book a Stay</a>
-      <a className="sign-in-button" href="/staff">Staff Sign In</a>
     </header>
   );
 }

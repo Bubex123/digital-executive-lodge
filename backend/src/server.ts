@@ -340,7 +340,7 @@ app.post("/api/staff", requireStaff, requireAdmin, async (request: Request, resp
   if (typeof email !== "string" || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     errors.email = "Enter a valid email address.";
   }
-  if (!isValidPassword(password)) errors.password = "Password must be 12 to 128 characters.";
+  if (!isValidPassword(password)) errors.password = "Use 12–128 characters with an uppercase letter, a lowercase letter, a number, and a symbol.";
   if (role !== "ADMIN" && role !== "STAFF") errors.role = "Role must be ADMIN or STAFF.";
   if (Object.keys(errors).length) {
     response.status(400).json({ error: "Please check the staff details.", fields: errors });
@@ -367,7 +367,7 @@ app.post("/api/staff/:id/password", requireStaff, requireAdmin, async (request: 
     return;
   }
   if (!isValidPassword(password)) {
-    response.status(400).json({ error: "Password must be 12 to 128 characters." });
+    response.status(400).json({ error: "Use 12–128 characters with an uppercase letter, a lowercase letter, a number, and a symbol." });
     return;
   }
   if (!database.prepare("SELECT id FROM staff WHERE id = ?").get(id)) {
@@ -501,10 +501,13 @@ async function bootstrapAdmin() {
     console.warn("Admin auto-bootstrap is disabled. Set ADMIN_EMAIL and ADMIN_PASSWORD to create the first administrator.");
     return;
   }
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !isValidPassword(password)) {
-    throw new Error("Set a valid ADMIN_EMAIL and an ADMIN_PASSWORD between 12 and 128 characters.");
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error("Set a valid ADMIN_EMAIL for the first administrator.");
   }
   if (database.prepare("SELECT id FROM staff WHERE email = ? COLLATE NOCASE").get(email)) return;
+  if (!isValidPassword(password)) {
+    throw new Error("ADMIN_PASSWORD must be 12–128 characters and include uppercase, lowercase, a number, and a symbol.");
+  }
 
   const fullName = process.env.ADMIN_NAME?.trim() || "Lodge administrator";
   const passwordHash = await hashPassword(password);
@@ -518,7 +521,8 @@ function publicStaff(staff: { id: number; fullName: string; email: string; role:
 }
 
 function isValidPassword(value: unknown): value is string {
-  return typeof value === "string" && value.length >= 12 && value.length <= 128;
+  return typeof value === "string" && value.length >= 12 && value.length <= 128
+    && /[a-z]/.test(value) && /[A-Z]/.test(value) && /\d/.test(value) && /[^A-Za-z0-9]/.test(value);
 }
 
 function isRoomAvailable(roomId: number, arrivalDate: string, departureDate: string, excludeBookingId?: number): boolean {

@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { lodgePhotos } from "@/data/gallery";
+import UiIcon from "@/components/lodge/UiIcon";
 
 export default function LodgeGallerySection() {
   const galleryRef = useRef<HTMLDivElement>(null);
@@ -21,8 +22,8 @@ export default function LodgeGallerySection() {
           <p>Swipe through the entrance, courtyard, kitchen, and shared spaces.</p>
         </div>
         <div className="gallery-controls" aria-label="Gallery controls">
-          <button type="button" aria-label="Scroll photos left" onClick={() => scrollGallery(-1)}>←</button>
-          <button type="button" aria-label="Scroll photos right" onClick={() => scrollGallery(1)}>→</button>
+          <button type="button" aria-label="Scroll photos left" onClick={() => scrollGallery(-1)}><UiIcon name="arrow-left" /></button>
+          <button type="button" aria-label="Scroll photos right" onClick={() => scrollGallery(1)}><UiIcon name="arrow-right" /></button>
         </div>
       </div>
       <div className="lodge-photo-rail" ref={galleryRef} tabIndex={0} aria-label="Scrollable lodge photos">

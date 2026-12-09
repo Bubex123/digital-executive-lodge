@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { type FormEvent, useCallback, useEffect, useState } from "react";
+import UiIcon from "@/components/lodge/UiIcon";
 
 type Staff = { id: number; fullName: string; email: string; role: "ADMIN" | "STAFF" };
 type StaffAccount = { id: number; fullName: string; email: string; role: "ADMIN" | "STAFF"; isActive: boolean };
@@ -260,7 +261,7 @@ export default function StaffPortalPage() {
     <main className="staff-portal">
       <header className="staff-portal-header">
         <Link href="/" className="gallery-detail-brand">Digital Executive Lodge</Link>
-        <Link href="/" className="staff-back-link" onClick={() => void signOut()}>← Back to website</Link>
+        <Link href="/" className="staff-back-link" onClick={() => void signOut()}><UiIcon name="arrow-left" /> Back to website</Link>
       </header>
       {!staff ? (
         <section className="staff-login-card">
@@ -336,7 +337,7 @@ export default function StaffPortalPage() {
               <form className="add-staff-form" onSubmit={addStaffAccount}>
                 <label>Staff member name<input required minLength={2} maxLength={120} autoComplete="name" value={newStaffName} onChange={(event) => setNewStaffName(event.target.value)} /></label>
                 <label>Staff email<input type="email" required maxLength={254} autoComplete="email" value={newStaffEmail} onChange={(event) => setNewStaffEmail(event.target.value)} /></label>
-                <label>Temporary password<div className="password-input-wrap"><input type={showNewStaffPassword ? "text" : "password"} required minLength={12} maxLength={128} autoComplete="new-password" value={newStaffPassword} onChange={(event) => setNewStaffPassword(event.target.value)} /><button type="button" onClick={() => setShowNewStaffPassword((shown) => !shown)} aria-label={showNewStaffPassword ? "Hide temporary password" : "Show temporary password"} title={showNewStaffPassword ? "Hide password" : "Show password"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/>{showNewStaffPassword && <path d="m4 4 16 16"/>}</svg></button></div><small>At least 12 characters. Share it privately with the staff member.</small></label>
+                <label>Temporary password<div className="password-input-wrap"><input type={showNewStaffPassword ? "text" : "password"} required minLength={12} maxLength={128} pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{12,128}" autoComplete="new-password" value={newStaffPassword} onChange={(event) => setNewStaffPassword(event.target.value)} /><button type="button" onClick={() => setShowNewStaffPassword((shown) => !shown)} aria-label={showNewStaffPassword ? "Hide temporary password" : "Show temporary password"} title={showNewStaffPassword ? "Hide password" : "Show password"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/>{showNewStaffPassword && <path d="m4 4 16 16"/>}</svg></button></div><small>12–128 characters with uppercase, lowercase, a number, and a symbol. Share it privately.</small></label>
                 <button className="button-gold" type="submit">Create staff login</button>
               </form>
               {staffAccounts.length === 0 ? <p className="staff-empty">No staff accounts have been added yet.</p> : <div className="dashboard-room-list">{staffAccounts.map((account) => <article className="dashboard-room" key={account.id}>

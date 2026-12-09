@@ -13,9 +13,9 @@ npm run dev
 
 The API listens on port `4000` and allows browser requests from `http://localhost:3000` by default. Copy `.env.example` to `.env` to override these settings.
 
-The first administrator must be configured locally in `backend/.env` using `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` of 12 or more characters. Sign in at `http://localhost:3000/staff`, then add the lodge's real rooms, guest capacities, and nightly rates under **Rooms**. Public booking requests will then show those rooms and live date availability; staff confirms each request.
+The first administrator must be configured locally in `backend/.env` using `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` of 12–128 characters with uppercase and lowercase letters, a number, and a symbol. Sign in at `http://localhost:3000/staff`, then add the lodge's real rooms, guest capacities, and nightly rates under **Rooms**. Public booking requests will then show those rooms and live date availability; staff confirms each request.
 
-To create the first administrator, set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` of at least 12 characters in `.env`, then start the API. The account is created only if that email is not already present. After the first startup, remove the password from `.env`; the administrator can add staff through the protected API.
+To create the first administrator, set `ADMIN_EMAIL` and a unique strong `ADMIN_PASSWORD` in `.env`, then start the API. The account is created only if that email is not already present. After the first startup, remove the password from `.env`; the administrator can add staff through the protected API.
 
 ## Routes
 

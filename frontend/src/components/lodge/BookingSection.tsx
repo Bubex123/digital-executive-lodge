@@ -2,6 +2,7 @@
 
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import StayEstimate from "@/components/lodge/StayEstimate";
+import UiIcon from "@/components/lodge/UiIcon";
 import { countNights } from "@/data/lodge";
 
 type AvailableRoom = { id: number; name: string; capacity: number; ratePerNight: number; currency: string; photoData: string | null; available: number | boolean };
@@ -112,7 +113,7 @@ export default function BookingSection() {
           </div>
           <button className="button-gold reservation-submit" disabled={submitting || roomsLoading || !selectedRoom || nights < 1 || guestCount < 1} type="submit">{submitting ? "Sending request…" : "Request this room"}</button>
           {bookingMessage && <p className={`form-feedback ${bookingError ? "error-feedback" : "success-feedback"}`} role="status">{bookingMessage}</p>}
-          <a className="whatsapp-book" href="https://wa.me/255754000184" target="_blank" rel="noreferrer"><span>◉</span> Or ask the lodge on WhatsApp</a>
+          <a className="whatsapp-book" href="https://wa.me/255754000184" target="_blank" rel="noreferrer"><UiIcon name="whatsapp" /> Or ask the lodge on WhatsApp</a>
         </form>
         <StayEstimate room={selectedRoom} nights={nights} />
       </div>

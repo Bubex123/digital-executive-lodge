@@ -8,7 +8,7 @@ export default function SiteFooter() {
         </div>
         <nav aria-label="Footer navigation">
           <a href="#suites">Guest rooms</a><a href="#gallery">Photos</a><a href="#booking">Booking</a>
-          <a href="#location">Location</a><a href="#reviews">Reviews</a><a href="#concierge">Contacts</a>
+          <a href="#location">Location</a><a href="#reviews">Reviews</a><a href="#concierge">Contacts</a><a href="/staff">Staff access</a>
         </nav>
         <div className="footer-contact">
           <a href="tel:+255754000184">+255 754 000 184</a>

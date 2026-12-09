@@ -222,3 +222,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:800px){.add-room-form{grid-template-columns:1fr 1fr}.add-room-form .button-gold{grid-column:1/-1}.add-room-form .room-photo-field{grid-column:1/-1}.room-photo-preview{grid-column:1/-1}.dashboard-subheading h2{font-size:24px}}
 @media(max-width:800px){.room-edit-form{grid-template-columns:1fr 1fr}.room-edit-actions{grid-column:1/-1}}
 @media(max-width:560px){.dashboard-metrics{gap:9px}.dashboard-metrics>article,.dashboard-revenue-pair>article{padding:14px}.dashboard-metrics>article strong,.dashboard-revenue-pair>article strong{font-size:19px}.dashboard-room{flex-wrap:wrap;padding:14px}.dashboard-room>div{flex-basis:calc(100% - 130px)}.add-room-form{grid-template-columns:1fr}.add-room-form .button-gold{grid-column:auto}.staff-booking-actions select{width:100%;max-width:100%}.room-select-field{grid-column:auto}.room-edit-form{grid-template-columns:1fr 1fr}}
+.hero-whatsapp svg,.whatsapp-book svg,.maps-button svg{width:19px;height:19px;flex:0 0 19px}
+.contact-icon{display:block;width:23px;height:23px;flex:0 0 26px;font-size:initial}
+.desk-chat-icon{display:block;width:37px;height:37px;flex:0 0 37px}
+.gallery-controls button svg,.gallery-detail-back svg,.staff-back-link svg{display:block;width:19px;height:19px}
+.empty-stars{display:flex;align-items:center;gap:3px;letter-spacing:0}
+.empty-stars svg{width:21px;height:21px;flex:0 0 21px;color:#b28a4d}
+.guest-review-stars{display:inline-flex;align-items:center;gap:2px;color:#b28a4d}
+.guest-review-stars svg{width:14px;height:14px;flex:0 0 14px}
+.guest-review-rating button{display:grid;place-items:center;width:34px;height:34px;padding:3px;font-size:initial}
+.guest-review-rating button svg{display:block;width:26px;height:26px}
+.footer-main nav a,.footer-contact a,.footer-bottom a{display:inline-flex;align-items:center;min-height:34px;padding:5px 9px;border:1px solid #ffffff45;border-radius:6px;text-decoration:none}
+.footer-main nav a:hover,.footer-contact a:hover,.footer-bottom a:hover{border-color:var(--gold-light)}
+.staff-back-link{display:inline-flex;align-items:center;gap:7px}

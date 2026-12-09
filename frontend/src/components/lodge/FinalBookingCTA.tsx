@@ -7,8 +7,7 @@ export default function FinalBookingCTA() {
         <p>Send your dates and guest count. We’ll be in touch to confirm room availability and rates.</p>
       </div>
       <div className="final-cta-actions">
-        <a className="button-gold" href="#booking">Ask about a room</a>
-        <a className="button-glass" href="https://wa.me/255754000184" target="_blank" rel="noreferrer">WhatsApp the lodge</a>
+        <a className="button-gold" href="#booking">Send a booking enquiry</a>
       </div>
     </section>
   );

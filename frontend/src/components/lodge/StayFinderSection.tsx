@@ -15,7 +15,6 @@ export default function StayFinderSection() {
       <div className="concierge-feature">
         <div className="concierge-feature-head">
           <div><p className="mini-label mint-label">QUESTIONS BEFORE BOOKING?</p><h3>Contact the<br />lodge team</h3></div>
-          <a href="https://wa.me/255754000184" target="_blank" rel="noreferrer" className="whatsapp-pill">◉ WhatsApp</a>
         </div>
         <p>Ask about room availability, rates, arrival times, or anything you need to know before your stay.</p>
         <a className="feature-link" href="#concierge">Contact details</a>

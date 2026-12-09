@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { heroPhotos } from "@/data/gallery";
+import UiIcon from "@/components/lodge/UiIcon";
 
 export default function HeroSection() {
   const [activePhoto, setActivePhoto] = useState(0);
@@ -32,7 +33,7 @@ export default function HeroSection() {
           <a className="button-gold" href="#booking">Ask about a room</a>
           <a className="button-glass" href="#location">Find the lodge</a>
         </div>
-        <a className="hero-whatsapp" href="https://wa.me/255754000184" target="_blank" rel="noreferrer"><span>◉</span> WhatsApp Concierge</a>
+        <a className="hero-whatsapp" href="https://wa.me/255754000184" target="_blank" rel="noreferrer"><UiIcon name="whatsapp" /> WhatsApp Concierge</a>
         <Link className="hero-photo-cta" href={`/gallery/${photo.slug}`}>View this lodge photo</Link>
       </div>
       <div className="hero-pagination" aria-label="Lodge photo slideshow">
