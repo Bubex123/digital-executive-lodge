@@ -13,10 +13,10 @@ export default function ConciergeSection() {
             <UiIcon name="whatsapp" className="desk-chat-icon" />
           </div>
           <p className="contact-intro">Ask about a room, check availability for your dates, or get help with your arrival in Babati.</p>
-          <a className="whatsapp-send contact-whatsapp-link" href={`https://wa.me/255754000184?text=${message}`} target="_blank" rel="noreferrer">Start a WhatsApp enquiry</a>
+          <a className="whatsapp-send contact-whatsapp-link" href={`https://wa.me/255762016489?text=${message}`} target="_blank" rel="noreferrer">Start a WhatsApp enquiry</a>
         </div>
         <div className="contact-list">
-          <a href="tel:+255754000184"><UiIcon name="phone" className="contact-icon" /><span><small>Call or WhatsApp</small><strong>+255 754 000 184</strong></span></a>
+          <a href="tel:+255762016489"><UiIcon name="phone" className="contact-icon" /><span><small>Call or WhatsApp</small><strong>+255 762 016 489</strong></span></a>
           <div><UiIcon name="pin" className="contact-icon" /><span><small>Location</small><strong>Babati, Manyara Region</strong></span></div>
           <div><UiIcon name="clock" className="contact-icon" /><span><small>Stay length</small><strong>Ask about one day or more</strong></span></div>
         </div>

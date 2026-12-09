@@ -39,7 +39,7 @@ export default async function GalleryPhotoPage({ params }: Props) {
         <div className="gallery-detail-actions">
           <p>Planning a visit? Get in touch and we’ll help you arrange your stay.</p>
           <Link href="/#booking" className="button-gold">Check availability</Link>
-          <a href="https://wa.me/255754000184" target="_blank" rel="noreferrer" className="button-glass">Message the lodge</a>
+          <a href="https://wa.me/255762016489" target="_blank" rel="noreferrer" className="button-glass">Message the lodge</a>
         </div>
       </article>
     </main>

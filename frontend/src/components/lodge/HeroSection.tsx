@@ -33,8 +33,10 @@ export default function HeroSection() {
           <a className="button-gold" href="#booking">Ask about a room</a>
           <a className="button-glass" href="#location">Find the lodge</a>
         </div>
-        <a className="hero-whatsapp" href="https://wa.me/255754000184" target="_blank" rel="noreferrer"><UiIcon name="whatsapp" /> WhatsApp Concierge</a>
-        <Link className="hero-photo-cta" href={`/gallery/${photo.slug}`}>View this lodge photo</Link>
+        <div className="hero-utility-links">
+          <a className="hero-whatsapp" href="https://wa.me/255762016489" target="_blank" rel="noreferrer"><UiIcon name="whatsapp" /> WhatsApp Concierge</a>
+          <Link className="hero-photo-cta" href={`/gallery/${photo.slug}`}>View this lodge photo</Link>
+        </div>
       </div>
       <div className="hero-pagination" aria-label="Lodge photo slideshow">
         <span className="hero-slide-count">PHOTO {String(activePhoto + 1).padStart(2, "0")} / {String(heroPhotos.length).padStart(2, "0")}</span>
